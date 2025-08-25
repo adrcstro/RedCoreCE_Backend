@@ -61,7 +61,8 @@ class UserController extends Controller
         $validator = Validator::make($request->all(), [
             'name' => 'sometimes|string|between:2,100',
             'email' => 'sometimes|string|email|max:100|unique:users,email,' . $id,
-            'password' => 'sometimes|string|confirmed|min:8',
+            // removed "confirmed"
+            'password' => 'sometimes|string|min:8',
             'role_id' => 'sometimes|exists:roles,id'
         ]);
 
